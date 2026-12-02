@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Misha Support</title>
+<style>
+  :root{
+    --bg:#0a0a0a;
+    --bg2:#111;
+    --bg3:#1a1a1a;
+    --border:#2a2a2a;
+    --fg:#fff;
+    --fg2:#aaa;
+    --fg3:#666;
+    --accent:#fff;
+    --danger:#ff3b3b;
+    --ok:#3bff8f;
+    --warn:#ffb93b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+  body{background:var(--bg);color:var(--fg);min-height:100vh;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:var(--fg);text-decoration:underline}
+  button{font-family:inherit;font-size:14px;cursor:pointer;border:none;background:none;color:inherit}
+  input,textarea,select{font-family:inherit;font-size:14px;background:var(--bg2);border:1px solid var(--border);color:var(--fg);padding:10px 12px;border-radius:6px;width:100%;outline:none;transition:border-color .15s}
+  input:focus,textarea:focus,select:focus{border-color:var(--fg3)}
+  textarea{resize:vertical;min-height:80px}
+  ::placeholder{color:var(--fg3)}
+
+  .container{max-width:1100px;margin:0 auto;padding:20px}
+
+  /* HEADER */
+  .header{border-bottom:1px solid var(--border);padding:20px 0;margin-bottom:30px}
+  .header .container{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px;padding-top:0;padding-bottom:0}
+  .logo{font-size:24px;font-weight:800;letter-spacing:-.5px}
+  .logo span{color:var(--fg2)}
+  .header-user{display:flex;align-items:center;gap:15px;font-size:13px}
+  .header-user .nick{font-weight:600}
+  .header-user .role-tag{font-size:11px;padding:2px 8px;border:1px solid var(--border);border-radius:10px;color:var(--fg2);text-transform:uppercase;letter-spacing:.5px}
+
+  /* BUTTONS */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:6px;font-weight:600;transition:all .15s;border:1px solid var(--border);background:var(--bg2);color:var(--fg)}
+  .btn:hover{background:var(--bg3);border-color:var(--fg3)}
+  .btn-primary{background:#fff;color:#000;border-color:#fff}
+  .btn-primary:hover{background:#ddd;border-color:#ddd}
+  .btn-danger{background:transparent;color:var(--danger);border-color:var(--danger)}
+  .btn-danger:hover{background:var(--danger);color:#000}
+  .btn-ok{background:transparent;color:var(--ok);border-color:var(--ok)}
+  .btn-ok:hover{background:var(--ok);color:#000}
+  .btn-sm{padding:6px 12px;font-size:12px}
+  .btn-block{width:100%}
+
+  /* CARDS */
+  .card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:24px;margin-bottom:20px}
+  .card h2{font-size:18px;margin-bottom:16px;font-weight:700;letter-spacing:-.3px}
+  .card h3{font-size:15px;margin-bottom:12px;font-weight:600}
+  .card .muted{color:var(--fg2);font-size:13px}
+
+  /* FORMS */
+  .form-row{margin-bottom:16px}
+  .form-row label{display:block;font-size:13px;color:var(--fg2);margin-bottom:6px;font-weight:500}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:640px){.form-grid{grid-template-columns:1fr}}
+
+  /* TABS */
+  .tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:24px;overflow-x:auto;flex-wrap:wrap}
+  .tab{padding:10px 16px;font-size:13px;font-weight:600;color:var(--fg2);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;transition:all .15s}
+  .tab:hover{color:var(--fg)}
+  .tab.active{color:var(--fg);border-bottom-color:#fff}
+
+  /* ITEMS */
+  .item{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:16px;margin-bottom:12px}
+  .item-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+  .item-author{font-weight:600;font-size:13px}
+  .item-meta{font-size:12px;color:var(--fg2)}
+  .item-text{font-size:14px;color:var(--fg);white-space:pre-wrap;word-break:break-word}
+  .item-answer{border-top:1px dashed var(--border);margin-top:12px;padding-top:12px;background:rgba(255,255,255,.02);padding:12px;border-radius:6px}
+  .item-answer-label{font-size:11px;color:var(--fg2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+
+  /* BADGES */
+  .badge{display:inline-block;font-size:11px;padding:3px 9px;border-radius:10px;font-weight:600;letter-spacing:.3px}
+  .badge-ok{background:rgba(59,255,143,.15);color:var(--ok)}
+  .badge-warn{background:rgba(255,185,59,.15);color:var(--warn)}
+  .badge-danger{background:rgba(255,59,59,.15);color:var(--danger)}
+  .badge-muted{background:rgba(255,255,255,.06);color:var(--fg2)}
+
+  /* CHECKBOX */
+  .check-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+  .check-row input[type=checkbox]{width:16px;height:16px;margin-top:2px;flex-shrink:0;accent-color:#fff;cursor:pointer}
+  .check-row label{font-size:13px;color:var(--fg);cursor:pointer;margin:0}
+
+  /* FAQ */
+  .faq-item{border:1px solid var(--border);border-radius:8px;margin-bottom:10px;overflow:hidden;background:var(--bg2)}
+  .faq-q{padding:16px 20px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;user-select:none;transition:background .15s}
+  .faq-q:hover{background:var(--bg3)}
+  .faq-q::after{content:'+';font-size:20px;color:var(--fg2);transition:transform .2s;flex-shrink:0}
+  .faq-item.open .faq-q::after{transform:rotate(45deg)}
+  .faq-a{padding:0 20px 16px;color:var(--fg2);font-size:14px;display:none;white-space:pre-wrap}
+  .faq-item.open .faq-a{display:block}
+
+  /* POLICY MODAL */
+  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:20px;z-index:1000}
+  .modal-overlay.show{display:flex}
+  .modal{background:var(--bg2);border:1px solid var(--border);border-radius:12px;max-width:700px;width:100%;max-height:85vh;display:flex;flex-direction:column}
+  .modal-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+  .modal-header h3{font-size:16px}
+  .modal-body{padding:24px;overflow-y:auto;font-size:13px;line-height:1.7;color:var(--fg2)}
+  .modal-body ol{padding-left:20px}
+  .modal-body ol li{margin-bottom:10px}
+  .modal-footer{padding:16px 24px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px}
+
+  /* ADMIN GRID */
+  .admin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .admin-tile{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:16px;text-align:center}
+  .admin-tile .name{font-weight:600;margin-bottom:4px}
+  .admin-tile .id{font-size:11px;color:var(--fg3);font-family:monospace;margin-bottom:12px}
+
+  /* RANK ROW */
+  .rank-row{display:flex;align-items:center;gap:10px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:8px}
+  .rank-row .rank-name{flex:1;font-weight:600}
+  .rank-row .rank-order{font-size:12px;color:var(--fg2);font-family:monospace}
+  .rank-row .rank-actions{display:flex;gap:6px}
+
+  /* TOAST */
+  .toast{position:fixed;bottom:24px;right:24px;background:#fff;color:#000;padding:14px 20px;border-radius:8px;font-weight:600;font-size:13px;z-index:2000;box-shadow:0 10px 40px rgba(0,0,0,.5);animation:slideIn .2s ease;max-width:340px}
+  .toast.error{background:var(--danger);color:#fff}
+  .toast.ok{background:var(--ok);color:#000}
+  @keyframes slideIn{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+  /* LOADING */
+  .loading{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 20px;gap:16px;color:var(--fg2)}
+  .spinner{width:32px;height:32px;border:3px solid var(--border);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* BAN SCREEN */
+  .ban-screen{max-width:600px;margin:60px auto}
+  .ban-screen .card{border-color:var(--danger)}
+  .ban-info{background:rgba(255,59,59,.08);border:1px solid var(--danger);border-radius:8px;padding:20px;margin-bottom:20px}
+  .ban-info .row{display:flex;justify-content:space-between;padding:6px 0;font-size:13px;border-bottom:1px solid rgba(255,59,59,.15)}
+  .ban-info .row:last-child{border-bottom:none}
+  .ban-info .row span:first-child{color:var(--fg2)}
+
+  /* PROFILE */
+  .profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:640px){.profile-grid{grid-template-columns:1fr}}
+  .info-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
+  .info-row:last-child{border-bottom:none}
+  .info-row span:first-child{color:var(--fg2)}
+  .info-row span:last-child{font-family:monospace;text-align:right;word-break:break-all}
+
+  /* NEWS */
+  .news-item{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:20px;margin-bottom:12px}
+  .news-item h3{font-size:16px;margin-bottom:6px}
+  .news-item .news-meta{font-size:12px;color:var(--fg2);margin-bottom:12px}
+  .news-item .news-content{white-space:pre-wrap;word-break:break-word;font-size:14px}
+
+  /* PERMISSIONS GRID */
+  .perm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+  .perm-item{display:flex;align-items:center;gap:10px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:10px 14px}
+  .perm-item input[type=checkbox]{width:16px;height:16px;flex-shrink:0;accent-color:#fff;cursor:pointer}
+  .perm-item label{font-size:13px;cursor:pointer;margin:0;flex:1}
+
+  .empty{text-align:center;padding:40px 20px;color:var(--fg3);font-size:13px}
+  .divider{height:1px;background:var(--border);margin:24px 0}
+
+  .hidden{display:none !important}
+
+  .warn-box{background:rgba(255,185,59,.1);border:1px solid var(--warn);border-radius:8px;padding:12px 16px;font-size:13px;color:var(--warn);margin-bottom:16px}
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+<div id="toast-container"></div>
+<div id="modal-container"></div>
+
+<script>
+/* ============================================================
+   MISHA SUPPORT — конфигурация
+   ============================================================ */
+const BINS = {
+  users:       '6b10775a9ae09061bb92c90c',
+  suggestions: '6b1077af75de94618d3e7580',
+  questions:   '6b1077e29ae09061bb92ca6f',
+  appeals:     '6b10783c9ae09061bb92cb58',
+  news:        '6b10786c75de94618d3e7755',
+  ranks:       '6b10789975de94618d3e779d',
+  siteContent: '6b1078dc9ae09061bb92ccbe',
+  logs:        '6b10790b9ae09061bb92cd4c'
+};
+// Ключ разбит на части, собирается в рантайме (обфускация)
+const _K = ['$2a$10$/lKNp2cCj9','lOUJxhWQ0uI./vRH','pINQt.MWizWPJOn','Rinj62u0JIgO'];
+const MASTER_KEY = _K.join('');
+const API = 'https://api.jsonbin.io/v3/b';
+
+/* ============================================================
+   Идентификаторы прав
+   ============================================================ */
+const PERMISSIONS = [
+  { key:'answerQuestions',     label:'Ответ на вопросы' },
+  { key:'answerSuggestions',   label:'Ответ на предложения' },
+  { key:'answerAppeals',       label:'Разбор апелляций' },
+  { key:'changeInfo',          label:'Изменение информации' },
+  { key:'assignAdmins',        label:'Назначение администраторов' },
+  { key:'changeRanks',         label:'Изменение рангов' },
+  { key:'changePermissions',   label:'Изменение разрешений' },
+  { key:'ban',                 label:'Блокировка пользователей' },
+  { key:'blockQuestions',      label:'Запрет писать вопросы' },
+  { key:'blockAppeals',        label:'Запрет подавать апелляцию' },
+  { key:'blockSuggestions',    label:'Запрет писать предложения' },
+  { key:'blockInfoChange',     label:'Запрет менять инфо сайта' },
+  { key:'publishNews',         label:'Публикация новостей' }
+];
+
+const POLICY_TEXT = `1. Каждый пользователь обязан указывать настоящие данные.
+2. На ложные данные аккаунт может быть заблокирован.
+3. Аккаунт может быть заблокирован за обман администрации, ложные показания, оффтоп (сообщения не по теме), оскорбление администрации, обвинение администрации без причины, ненормативная лексика, политика, нарушение действующего законодательства Республики Беларусь.
+4. Запрещается взлом аккаунтов.
+5. Администрация в праве отказать в разблокировке аккаунта.
+6. Администрация обязана быть проинструктирована.
+7. Администратор отстраняется от должности при нарушении своих правил.
+8. Администрация не имеет право разглашать личные данные пользователей и содержимое переписок.
+9. Администратор может быть снят за нарушение правил.`;
+
+/* ============================================================
+   Утилиты
+   ============================================================ */
+const $ = (sel, root=document) => root.querySelector(sel);
+const $$ = (sel, root=document) => [...root.querySelectorAll(sel)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nowISO = () => new Date().toISOString();
+const uid = (prefix='x') => prefix+'_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const randId6 = () => {
+  let n;
+  do { n = String(Math.floor(100000 + Math.random()*900000)); } while (state.users.some(u => u.id === n));
+  return n;
+};
+
+async function sha256(str){
+  const buf = new TextEncoder().encode(str);
+  const hash = await crypto.subtle.digest('SHA-256', buf);
+  return [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2,'0')).join('');
+}
+
+function fmtDate(iso){
+  if (!iso) return '—';
+  const d = new Date(iso);
+  if (isNaN(d)) return '—';
+  const pad = n => String(n).padStart(2,'0');
+  return `${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+function isPunishmentActive(p){
+  if (!p || !p.until) return false;
+  return new Date(p.until).getTime() > Date.now();
+}
+
+function toast(msg, type=''){
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  el.textContent = msg;
+  $('#toast-container').appendChild(el);
+  setTimeout(() => el.remove(), 3500);
+}
+
+/* ============================================================
+   JSONBin API
+   ============================================================ */
+async function binRead(name){
+  const res = await fetch(`${API}/${BINS[name]}/latest`, {
+    headers: { 'X-Master-Key': MASTER_KEY, 'X-Bin-Meta': 'false' }
+  });
+  if (!res.ok) throw new Error(`read ${name}: ${res.status}`);
+  return await res.json();
+}
+async function binWrite(name, data){
+  const res = await fetch(`${API}/${BINS[name]}`, {
+    method: 'PUT',
+    headers: { 'Content-Type':'application/json', 'X-Master-Key': MASTER_KEY },
+    body: JSON.stringify(data)
+  });
+  if (!res.ok) throw new Error(`write ${name}: ${res.status}`);
+  return await res.json();
+}
+
+/* ============================================================
+   Инициализация состояния
+   ============================================================ */
+const state = {
+  users: [], questions: [], suggestions: [], appeals: [],
+  news: [], ranks: [], siteContent: {}, logs: [],
+  currentUser: null,
+  currentTab: 'home',
+  ready: false
+};
+
+const DEFAULT_RANKS = [
+  { id:'user',      name:'Пользователь',        order:1, permissions:{} },
+  { id:'helper',    name:'Помощник',            order:2, permissions:{answerQuestions:true,answerSuggestions:true} },
+  { id:'moderator', name:'Модератор',           order:3, permissions:{answerQuestions:true,answerSuggestions:true,answerAppeals:true,ban:true,blockQuestions:true,blockAppeals:true,blockSuggestions:true} },
+  { id:'admin_2',   name:'Админ 2',             order:4, permissions:{answerQuestions:true,answerSuggestions:true,answerAppeals:true,ban:true,blockQuestions:true,blockAppeals:true,blockSuggestions:true,changeInfo:true} },
+  { id:'main_admin',name:'Главный администратор',order:5, permissions:{answerQuestions:true,answerSuggestions:true,answerAppeals:true,changeInfo:true,assignAdmins:true,changeRanks:true,changePermissions:true,ban:true,blockQuestions:true,blockAppeals:true,blockSuggestions:true,blockInfoChange:true,publishNews:true} }
+];
+
+const DEFAULT_SITE = {
+  siteName: 'Misha Support',
+  faq: [
+    { q:'Когда выйдет игра в кальмара?', a:'Игра в кальмара могла бы состояться, если бы пришли люди.' },
+    { q:'Кто админ канала?', a:'Админ канала был в видео, но не выдаёт себя.' },
+    { q:'Когда новое видео?', a:'Видео будет, команда старается сделать всё быстрее.' },
+    { q:'Когда трек?', a:'Трек в разработке, ожидайте.' },
+    { q:'Будет ли фильм?', a:'Пока не ожидается, но может потом будет.' }
+  ],
+  futureAdminInfo: 'Раздел пока в разработке',
+  privacyPolicy: POLICY_TEXT
+};
+
+async function loadAll(){
+  try {
+    const [users, questions, suggestions, appeals, news, ranks, siteContent, logs] = await Promise.all([
+      binRead('users'), binRead('questions'), binRead('suggestions'), binRead('appeals'),
+      binRead('news'), binRead('ranks'), binRead('siteContent'), binRead('logs')
+    ]);
+    state.users       = users.users       || [];
+    state.questions   = questions.questions   || [];
+    state.suggestions = suggestions.suggestions || [];
+    state.appeals     = appeals.appeals     || [];
+    state.news        = news.news        || [];
+    state.ranks       = (ranks.ranks && ranks.ranks.length) ? ranks.ranks : DEFAULT_RANKS;
+    state.siteContent = (siteContent && Object.keys(siteContent).length) ? siteContent : {...DEFAULT_SITE};
+    state.logs        = logs.logs        || [];
+
+    // Bootstrap: если ranks пустые — записываем дефолт
+    if (!ranks.ranks || !ranks.ranks.length) await binWrite('ranks', { ranks: state.ranks });
+    if (!siteContent || !Object.keys(siteContent).length) await binWrite('siteContent', state.siteContent);
+
+    // Bootstrap админов
+    if (!state.users.find(u => u.id === '0')) {
+      state.users.push({
+        id:'0', nickname:'Антон', tgUsername:'Talon4ick',
+        passwordHash: await sha256('31441537a'),
+        rankId:'main_admin', registeredAt: nowISO(),
+        banned:null, supportBlocked:null, appealBlocked:null, suggestionsBlocked:null
+      });
+    }
+    if (!state.users.find(u => u.id === '1')) {
+      state.users.push({
+        id:'1', nickname:'Миша', tgUsername:null,
+        passwordHash: await sha256('24012011'),
+        rankId:'admin_2', registeredAt: nowISO(),
+        banned:null, supportBlocked:null, appealBlocked:null, suggestionsBlocked:null
+      });
+    }
+
+    // Миграция: если у старых пользователей пароль в открытом виде — хешируем
+    let migrated = false;
+    for (const u of state.users){
+      if (u.password && !u.passwordHash){
+        u.passwordHash = await sha256(u.password);
+        delete u.password;
+        migrated = true;
+      }
+      if (!u.rankId) { u.rankId = 'user'; migrated = true; }
+      if (u.banned === undefined) u.banned = null;
+      if (u.supportBlocked === undefined) u.supportBlocked = null;
+      if (u.appealBlocked === undefined) u.appealBlocked = null;
+      if (u.suggestionsBlocked === undefined) u.suggestionsBlocked = null;
+    }
+    if (migrated) await binWrite('users', { users: state.users });
+
+    // Восстановление сессии
+    const savedId = localStorage.getItem('ms_user_id');
+    if (savedId){
+      const u = state.users.find(x => x.id === savedId);
+      if (u) state.currentUser = u;
+    }
+
+    state.ready = true;
+    render();
+  } catch(e){
+    console.error(e);
+    $('#app').innerHTML = `<div class="container"><div class="card"><h2>Ошибка загрузки</h2><p class="muted">${esc(e.message)}</p><p class="muted" style="margin-top:8px">Проверь консоль и доступность JSONBin.</p></div></div>`;
+  }
+}
+
+/* ============================================================
+   Сохранение
+   ============================================================ */
+async function saveUsers(){ await binWrite('users', { users: state.users }); }
+async function saveQuestions(){ await binWrite('questions', { questions: state.questions }); }
+async function saveSuggestions(){ await binWrite('suggestions', { suggestions: state.suggestions }); }
+async function saveAppeals(){ await binWrite('appeals', { appeals: state.appeals }); }
+async function saveNews(){ await binWrite('news', { news: state.news }); }
+async function saveRanks(){ await binWrite('ranks', { ranks: state.ranks }); }
+async function saveSiteContent(){ await binWrite('siteContent', state.siteContent); }
+async function saveLogs(){ await binWrite('logs', { logs: state.logs }); }
+
+async function addLog(action, details){
+  state.logs.push({
+    id: uid('l'), action, details,
+    byUserId: state.currentUser?.id || null,
+    byNickname: state.currentUser?.nickname || null,
+    createdAt: nowISO()
+  });
+  try { await saveLogs(); } catch(e){ console.warn(e); }
+}
+
+/* ============================================================
+   Помощники по правам и рангам
+   ============================================================ */
+function getRank(rankId){
+  return state.ranks.find(r => r.id === rankId) || null;
+}
+function isMainAdmin(u = state.currentUser){
+  return u && u.id === '0';
+}
+function isAdmin(u = state.currentUser){
+  if (!u) return false;
+  const r = getRank(u.rankId);
+  return r && r.order > 1;
+}
+function hasPerm(permKey){
+  if (!state.currentUser) return false;
+  if (isMainAdmin()) return true;
+  const r = getRank(state.currentUser.rankId);
+  return !!(r && r.permissions && r.permissions[permKey]);
+}
+function canBeRestricted(u){
+  // главного админа (id=0) нельзя забанить/ограничить
+  return u && u.id !== '0';
+}
+
+/* ============================================================
+   Рендер
+   ============================================================ */
+function render(){
+  if (!state.ready) {
+    $('#app').innerHTML = `<div class="loading"><div class="spinner"></div><div>Загрузка…</div></div>`;
+    return;
+  }
+  const u = state.currentUser;
+
+  // Если забанен — экран бана
+  if (u && isPunishmentActive(u.banned)){
+    renderBanScreen();
+    return;
+  }
+
+  renderHeader();
+
+  // Определяем активную вкладку
+  const tab = state.currentTab || 'home';
+  const container = document.createElement('div');
+  container.className = 'container';
+
+  if (tab === 'home')           container.innerHTML = viewHome();
+  else if (tab === 'login')     container.innerHTML = viewLogin();
+  else if (tab === 'register')  container.innerHTML = viewRegister();
+  else if (tab === 'profile')   container.innerHTML = viewProfile();
+  else if (tab === 'questions') container.innerHTML = viewQuestions();
+  else if (tab === 'suggestions') container.innerHTML = viewSuggestions();
+  else if (tab === 'appeals')   container.innerHTML = viewAppeals();
+  else if (tab === 'news')      container.innerHTML = viewNews();
+  else if (tab === 'faq')       container.innerHTML = viewFaq();
+  else if (tab === 'futureAdmin') container.innerHTML = viewFutureAdmin();
+  else if (tab === 'admin')     container.innerHTML = viewAdmin();
+  else container.innerHTML = viewHome();
+
+  $('#app').innerHTML = '';
+  $('#app').appendChild(container);
+  bindEvents();
+}
+
+function renderHeader(){
+  let header = $('#site-header');
+  if (!header){
+    header = document.createElement('div');
+    header.id = 'site-header';
+    header.className = 'header';
+    document.body.insertBefore(header, $('#app'));
+  }
+  const u = state.currentUser;
+  const siteName = state.siteContent.siteName || 'Misha Support';
+  const parts = siteName.split(' ');
+  const nameHtml = parts.length > 1
+    ? `<span>${esc(parts[0])}</span> ${esc(parts.slice(1).join(' '))}`
+    : esc(siteName);
+
+  let userHtml = '';
+  if (u){
+    const r = getRank(u.rankId);
+    userHtml = `
+      <div class="header-user">
+        <span class="nick">${esc(u.nickname)}</span>
+        <span class="role-tag">${esc(r ? r.name : 'user')}</span>
+        ${isAdmin() ? `<button class="btn btn-sm" data-nav="admin">Админка</button>` : ''}
+        <button class="btn btn-sm" data-nav="profile">Профиль</button>
+        <button class="btn btn-sm" id="btn-logout">Выйти</button>
+      </div>`;
+  } else {
+    userHtml = `
+      <div class="header-user">
+        <button class="btn btn-sm" data-nav="login">Войти</button>
+        <button class="btn btn-sm btn-primary" data-nav="register">Регистрация</button>
+      </div>`;
+  }
+
+  header.innerHTML = `
+    <div class="container">
+      <div class="logo" data-nav="home" style="cursor:pointer">${nameHtml}</div>
+      ${userHtml}
+    </div>`;
+}
+
+function navTabs(active){
+  const tabs = [
+    { id:'home', label:'Главная' },
+    { id:'news', label:'Новости' },
+    { id:'faq', label:'FAQ' },
+    { id:'futureAdmin', label:'Информация для будущей администрации' }
+  ];
+  if (state.currentUser){
+    tabs.push({ id:'questions', label:'Вопросы' });
+    tabs.push({ id:'suggestions', label:'Предложения' });
+    if (isPunishmentActive(state.currentUser.banned)) tabs.push({ id:'appeals', label:'Апелляции' });
+    tabs.push({ id:'profile', label:'Профиль' });
+  }
+  if (isAdmin()) tabs.push({ id:'admin', label:'Админка' });
+  return `<div class="tabs">${tabs.map(t => `<div class="tab ${t.id===active?'active':''}" data-nav="${t.id}">${esc(t.label)}</div>`).join('')}</div>`;
+}
+
+function viewHome(){
+  const faq = state.siteContent.faq || [];
+  return `
+    ${navTabs('home')}
+    <div class="card">
+      <h2>Добро пожаловать в ${esc(state.siteContent.siteName || 'Misha Support')}</h2>
+      <p class="muted">Официальная поддержка проекта. Здесь вы можете задать вопрос, предложить идею, ознакомиться с новостями и FAQ.</p>
+    </div>
+    ${state.news.length ? `<div class="card"><h2>Последние новости</h2>${state.news.slice(-3).reverse().map(n => `
+      <div class="news-item">
+        <h3>${esc(n.title)}</h3>
+        <div class="news-meta">${esc(n.authorNickname)} · ${fmtDate(n.createdAt)}</div>
+        <div class="news-content">${esc(n.content)}</div>
+      </div>`).join('')}</div>` : ''}
+    <div class="card">
+      <h2>Часто задаваемые вопросы</h2>
+      ${faq.length ? faq.map((f,i) => `
+        <div class="faq-item" data-faq="${i}">
+          <div class="faq-q">${esc(f.q)}</div>
+          <div class="faq-a">${esc(f.a)}</div>
+        </div>`).join('') : '<div class="empty">Пока нет вопросов</div>'}
+    </div>`;
+}
+
+function viewLogin(){
+  return `
+    ${navTabs('')}
+    <div class="card" style="max-width:480px;margin:0 auto">
+      <h2>Вход</h2>
+      <form id="form-login">
+        <div class="form-row"><label>Ник</label><input name="nickname" required autocomplete="username"></div>
+        <div class="form-row"><label>Пароль</label><input name="password" type="password" required autocomplete="current-password"></div>
+        <button class="btn btn-primary btn-block" type="submit">Войти</button>
+      </form>
+      <p class="muted" style="margin-top:16px;text-align:center">Нет аккаунта? <a href="#" data-nav="register">Зарегистрироваться</a></p>
+    </div>`;
+}
+
+function viewRegister(){
+  return `
+    ${navTabs('')}
+    <div class="card" style="max-width:560px;margin:0 auto">
+      <h2>Регистрация</h2>
+      <form id="form-register">
+        <div class="form-row"><label>Ник (уникальный)</label><input name="nickname" required minlength="2" maxlength="32"></div>
+        <div class="form-row"><label>Юз в Telegram</label><input name="tgUsername" required placeholder="@username"></div>
+        <div class="form-row"><label>Пароль</label><input name="password" type="password" required minlength="6"></div>
+        <div class="form-row"><label>Повторите пароль</label><input name="password2" type="password" required minlength="6"></div>
+        <div class="check-row">
+          <input type="checkbox" id="pol-check" required>
+          <label for="pol-check">Я ознакомлен и согласен с <a href="#" id="open-policy">политикой конфиденциальности</a></label>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Зарегистрироваться</button>
+      </form>
+    </div>`;
+}
+
+function viewProfile(){
+  const u = state.currentUser;
+  const r = getRank(u.rankId);
+  return `
+    ${navTabs('profile')}
+    <div class="card">
+      <h2>Профиль</h2>
+      <div class="profile-grid">
+        <div>
+          <div class="info-row"><span>Ник</span><span>${esc(u.nickname)}</span></div>
+          <div class="info-row"><span>Telegram</span><span>${esc(u.tgUsername || '—')}</span></div>
+          <div class="info-row"><span>ID аккаунта</span><span>${esc(u.id)}</span></div>
+          <div class="info-row"><span>Дата регистрации</span><span>${fmtDate(u.registeredAt)}</span></div>
+          <div class="info-row"><span>Роль</span><span>${esc(r ? r.name : 'user')}</span></div>
+        </div>
+        <div>
+          <h3>Изменить данные</h3>
+          <form id="form-profile">
+            <div class="form-row"><label>Ник</label><input name="nickname" value="${esc(u.nickname)}" required></div>
+            <div class="form-row"><label>Telegram</label><input name="tgUsername" value="${esc(u.tgUsername || '')}"></div>
+            <div class="form-row"><label>Новый пароль (оставьте пустым, чтобы не менять)</label><input name="password" type="password"></div>
+            <button class="btn btn-primary" type="submit">Сохранить</button>
+          </form>
+        </div>
+      </div>
+    </div>`;
+}
+
+function viewQuestions(){
+  const u = state.currentUser;
+  const blocked = isPunishmentActive(u.supportBlocked);
+  const list = hasPerm('answerQuestions') || isMainAdmin()
+    ? state.questions
+    : state.questions.filter(q => q.userId === u.id);
+  return `
+    ${navTabs('questions')}
+    <div class="card">
+      <h2>Вопросы</h2>
+      ${blocked ? `<div class="warn-box">Вам запрещено писать вопросы до ${fmtDate(u.supportBlocked.until)}. Причина: ${esc(u.supportBlocked.reason)}</div>` : `
+        <form id="form-question" style="margin-bottom:20px">
+          <div class="form-row"><label>Ваш вопрос</label><textarea name="text" required maxlength="4000"></textarea></div>
+          <button class="btn btn-primary" type="submit">Отправить</button>
+        </form>`}
+      <div class="divider"></div>
+      ${list.length ? list.slice().reverse().map(q => `
+        <div class="item">
+          <div class="item-header">
+            <div>
+              <div class="item-author">${esc(q.nickname)} <span class="item-meta">(ID ${esc(q.userId)})</span></div>
+              <div class="item-meta">${fmtDate(q.createdAt)}</div>
+            </div>
+            <span class="badge ${q.answered?'badge-ok':'badge-warn'}">${q.answered?'Отвечено':'Ожидает'}</span>
+          </div>
+          <div class="item-text">${esc(q.text)}</div>
+          ${q.answered ? `<div class="item-answer"><div class="item-answer-label">Ответ · ${esc(q.answeredBy)} · ${fmtDate(q.answeredAt)}</div><div class="item-text">${esc(q.answerText)}</div></div>` : ''}
+          ${(!q.answered && hasPerm('answerQuestions')) ? `
+            <form class="form-answer" data-type="question" data-id="${esc(q.id)}" style="margin-top:12px">
+              <textarea name="answer" required placeholder="Ответ…" style="min-height:60px"></textarea>
+              <button class="btn btn-ok btn-sm" type="submit" style="margin-top:8px">Ответить</button>
+            </form>` : ''}
+        </div>`).join('') : '<div class="empty">Вопросов пока нет</div>'}
+    </div>`;
+}
+
+function viewSuggestions(){
+  const u = state.currentUser;
+  const blocked = isPunishmentActive(u.suggestionsBlocked);
+  const list = hasPerm('answerSuggestions') || isMainAdmin()
+    ? state.suggestions
+    : state.suggestions.filter(s => s.userId === u.id);
+  return `
+    ${navTabs('suggestions')}
+    <div class="card">
+      <h2>Предложения</h2>
+      ${blocked ? `<div class="warn-box">Вам запрещено писать предложения до ${fmtDate(u.suggestionsBlocked.until)}. Причина: ${esc(u.suggestionsBlocked.reason)}</div>` : `
+        <form id="form-suggestion" style="margin-bottom:20px">
+          <div class="form-row"><label>Ваше предложение</label><textarea name="text" required maxlength="4000"></textarea></div>
+          <button class="btn btn-primary" type="submit">Отправить</button>
+        </form>`}
+      <div class="divider"></div>
+      ${list.length ? list.slice().reverse().map(s => `
+        <div class="item">
+          <div class="item-header">
+            <div>
+              <div class="item-author">${esc(s.nickname)} <span class="item-meta">(ID ${esc(s.userId)})</span></div>
+              <div class="item-meta">${fmtDate(s.createdAt)}</div>
+            </div>
+            <span class="badge ${s.answered?'badge-ok':'badge-warn'}">${s.answered?'Отвечено':'Ожидает'}</span>
+          </div>
+          <div class="item-text">${esc(s.text)}</div>
+          ${s.answered ? `<div class="item-answer"><div class="item-answer-label">Ответ · ${esc(s.answeredBy)} · ${fmtDate(s.answeredAt)}</div><div class="item-text">${esc(s.answerText)}</div></div>` : ''}
+          ${(!s.answered && hasPerm('answerSuggestions')) ? `
+            <form class="form-answer" data-type="suggestion" data-id="${esc(s.id)}" style="margin-top:12px">
+              <textarea name="answer" required placeholder="Ответ…" style="min-height:60px"></textarea>
+              <button class="btn btn-ok btn-sm" type="submit" style="margin-top:8px">Ответить</button>
+            </form>` : ''}
+        </div>`).join('') : '<div class="empty">Предложений пока нет</div>'}
+    </div>`;
+}
+
+function viewAppeals(){
+  const u = state.currentUser;
+  const banned = isPunishmentActive(u.banned);
+  const blocked = isPunishmentActive(u.appealBlocked);
+  const list = hasPerm('answerAppeals') || isMainAdmin()
+    ? state.appeals
+    : state.appeals.filter(a => a.userId === u.id);
+  return `
+    ${navTabs('appeals')}
+    <div class="card">
+      <h2>Апелляции на разблокировку</h2>
+      ${banned && !blocked ? `
+        <form id="form-appeal" style="margin-bottom:20px">
+          <div class="form-row"><label>Ваша апелляция</label><textarea name="text" required maxlength="4000"></textarea></div>
+          <button class="btn btn-primary" type="submit">Подать</button>
+        </form>` : ''}
+      ${banned && blocked ? `<div class="warn-box">Вам запрещено подавать апелляцию до ${fmtDate(u.appealBlocked.until)}. Причина: ${esc(u.appealBlocked.reason)}</div>` : ''}
+      ${!banned && !(hasPerm('answerAppeals') || isMainAdmin()) ? `<div class="warn-box">Апелляцию может подать только забаненный пользователь.</div>` : ''}
+      <div class="divider"></div>
+      ${list.length ? list.slice().reverse().map(a => `
+        <div class="item">
+          <div class="item-header">
+            <div>
+              <div class="item-author">${esc(a.nickname)} <span class="item-meta">(ID ${esc(a.userId)})</span></div>
+              <div class="item-meta">${fmtDate(a.createdAt)}</div>
+            </div>
+            <span class="badge ${a.status==='approved'?'badge-ok':a.status==='rejected'?'badge-danger':'badge-warn'}">${
+              a.status==='approved'?'Одобрено':a.status==='rejected'?'Отклонено':'На рассмотрении'
+            }</span>
+          </div>
+          <div class="item-text">${esc(a.text)}</div>
+          ${a.answered ? `<div class="item-answer"><div class="item-answer-label">Ответ · ${esc(a.answeredBy)} · ${fmtDate(a.answeredAt)}</div><div class="item-text">${esc(a.answerText)}</div></div>` : ''}
+          ${(!a.answered && hasPerm('answerAppeals')) ? `
+            <form class="form-answer-appeal" data-id="${esc(a.id)}" style="margin-top:12px">
+              <textarea name="answer" required placeholder="Ответ…" style="min-height:60px"></textarea>
+              <div style="display:flex;gap:8px;margin-top:8px">
+                <button class="btn btn-ok btn-sm" type="submit" name="decision" value="approve">Одобрить и разбанить</button>
+                <button class="btn btn-danger btn-sm" type="submit" name="decision" value="reject">Отклонить</button>
+              </div>
+            </form>` : ''}
+        </div>`).join('') : '<div class="empty">Апелляций пока нет</div>'}
+    </div>`;
+}
+
+function viewNews(){
+  return `
+    ${navTabs('news')}
+    <div class="card">
+      <h2>Новости</h2>
+      ${hasPerm('publishNews') ? `
+        <form id="form-news" style="margin-bottom:24px">
+          <div class="form-row"><label>Заголовок</label><input name="title" required maxlength="120"></div>
+          <div class="form-row"><label>Текст новости</label><textarea name="content" required maxlength="8000"></textarea></div>
+          <button class="btn btn-primary" type="submit">Опубликовать</button>
+        </form>
+        <div class="divider"></div>` : ''}
+      ${state.news.length ? state.news.slice().reverse().map(n => `
+        <div class="news-item">
+          <h3>${esc(n.title)}</h3>
+          <div class="news-meta">${esc(n.authorNickname)} · ${fmtDate(n.createdAt)}</div>
+          <div class="news-content">${esc(n.content)}</div>
+          ${(isMainAdmin() || n.authorId === state.currentUser?.id) ? `<button class="btn btn-danger btn-sm" data-delete-news="${esc(n.id)}" style="margin-top:12px">Удалить</button>` : ''}
+        </div>`).join('') : '<div class="empty">Новостей пока нет</div>'}
+    </div>`;
+}
+
+function viewFaq(){
+  const faq = state.siteContent.faq || [];
+  return `
+    ${navTabs('faq')}
+    <div class="card">
+      <h2>Часто задаваемые вопросы</h2>
+      ${faq.length ? faq.map((f,i) => `
+        <div class="faq-item" data-faq="${i}">
+          <div class="faq-q">${esc(f.q)}</div>
+          <div class="faq-a">${esc(f.a)}</div>
+        </div>`).join('') : '<div class="empty">Пока нет вопросов</div>'}
+    </div>`;
+}
+
+function viewFutureAdmin(){
+  return `
+    ${navTabs('futureAdmin')}
+    <div class="card">
+      <h2>Информация для будущей администрации</h2>
+      <div class="item-text">${esc(state.siteContent.futureAdminInfo || 'Раздел пока в разработке')}</div>
+    </div>`;
+}
+
+/* ---------- АДМИНКА ---------- */
+function viewAdmin(){
+  const tabs = [
+    { id:'questions',   label:'Вопросы',    perm:'answerQuestions' },
+    { id:'suggestions', label:'Предложения',perm:'answerSuggestions' },
+    { id:'appeals',     label:'Апелляции',  perm:'answerAppeals' },
+    { id:'users',       label:'Пользователи',perm:'ban' },
+    { id:'news',        label:'Новости',    perm:'publishNews' },
+    { id:'info',        label:'Изменение информации', perm:'changeInfo' },
+    { id:'ranks',       label:'Ранги',      perm:'changeRanks' },
+    { id:'assign',      label:'Назначение админов', perm:'assignAdmins' }
+  ];
+  const allowed = tabs.filter(t => isMainAdmin() || hasPerm(t.perm));
+  const active = state.adminTab || (allowed[0]?.id || '');
+  return `
+    ${navTabs('admin')}
+    <div class="card">
+      <h2>Админ-панель</h2>
+      <div class="tabs">
+        ${allowed.map(t => `<div class="tab ${t.id===active?'active':''}" data-admin-tab="${t.id}">${esc(t.label)}</div>`).join('')}
+      </div>
+      <div id="admin-content">${renderAdminContent(active)}</div>
+    </div>`;
+}
+
+function renderAdminContent(tab){
+  if (!tab) return '<div class="empty">Нет доступных разделов</div>';
+  if (tab === 'questions')   return adminQuestions();
+  if (tab === 'suggestions') return adminSuggestions();
+  if (tab === 'appeals')     return adminAppeals();
+  if (tab === 'users')       return adminUsers();
+  if (tab === 'news')        return adminNews();
+  if (tab === 'info')        return adminInfo();
+  if (tab === 'ranks')       return adminRanks();
+  if (tab === 'assign')      return adminAssign();
+  return '';
+}
+
+function adminQuestions(){
+  return state.questions.length ? state.questions.slice().reverse().map(q => `
+    <div class="item">
+      <div class="item-header">
+        <div>
+          <div class="item-author">${esc(q.nickname)} <span class="item-meta">(ID ${esc(q.userId)})</span></div>
+          <div class="item-meta">${fmtDate(q.createdAt)}</div>
+        </div>
+        <span class="badge ${q.answered?'badge-ok':'badge-warn'}">${q.answered?'Отвечено':'Ожидает'}</span>
+      </div>
+      <div class="item-text">${esc(q.text)}</div>
+      ${q.answered ? `<div class="item-answer"><div class="item-answer-label">${esc(q.answeredBy)} · ${fmtDate(q.answeredAt)}</div><div class="item-text">${esc(q.answerText)}</div></div>` : `
+        <form class="form-answer" data-type="question" data-id="${esc(q.id)}" style="margin-top:12px">
+          <textarea name="answer" required placeholder="Ответ…"></textarea>
+          <button class="btn btn-ok btn-sm" type="submit" style="margin-top:8px">Ответить</button>
+        </form>`}
+    </div>`).join('') : '<div class="empty">Вопросов пока нет</div>';
+}
+
+function adminSuggestions(){
+  return state.suggestions.length ? state.suggestions.slice().reverse().map(s => `
+    <div class="item">
+      <div class="item-header">
+        <div>
+          <div class="item-author">${esc(s.nickname)} <span class="item-meta">(ID ${esc(s.userId)})</span></div>
+          <div class="item-meta">${fmtDate(s.createdAt)}</div>
+        </div>
+        <span class="badge ${s.answered?'badge-ok':'badge-warn'}">${s.answered?'Отвечено':'Ожидает'}</span>
+      </div>
+      <div class="item-text">${esc(s.text)}</div>
+      ${s.answered ? `<div class="item-answer"><div class="item-answer-label">${esc(s.answeredBy)} · ${fmtDate(s.answeredAt)}</div><div class="item-text">${esc(s.answerText)}</div></div>` : `
+        <form class="form-answer" data-type="suggestion" data-id="${esc(s.id)}" style="margin-top:12px">
+          <textarea name="answer" required placeholder="Ответ…"></textarea>
+          <button class="btn btn-ok btn-sm" type="submit" style="margin-top:8px">Ответить</button>
+        </form>`}
+    </div>`).join('') : '<div class="empty">Предложений пока нет</div>';
+}
+
+function adminAppeals(){
+  return state.appeals.length ? state.appeals.slice().reverse().map(a => `
+    <div class="item">
+      <div class="item-header">
+        <div>
+          <div class="item-author">${esc(a.nickname)} <span class="item-meta">(ID ${esc(a.userId)})</span></div>
+          <div class="item-meta">${fmtDate(a.createdAt)}</div>
+        </div>
+        <span class="badge ${a.status==='approved'?'badge-ok':a.status==='rejected'?'badge-danger':'badge-warn'}">${
+          a.status==='approved'?'Одобрено':a.status==='rejected'?'Отклонено':'На рассмотрении'
+        }</span>
+      </div>
+      <div class="item-text">${esc(a.text)}</div>
+      ${a.answered ? `<div class="item-answer"><div class="item-answer-label">${esc(a.answeredBy)} · ${fmtDate(a.answeredAt)}</div><div class="item-text">${esc(a.answerText)}</div></div>` : `
+        <form class="form-answer-appeal" data-id="${esc(a.id)}" style="margin-top:12px">
+          <textarea name="answer" required placeholder="Ответ…"></textarea>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="btn btn-ok btn-sm" type="submit" name="decision" value="approve">Одобрить и разбанить</button>
+            <button class="btn btn-danger btn-sm" type="submit" name="decision" value="reject">Отклонить</button>
+          </div>
+        </form>`}
+    </div>`).join('') : '<div class="empty">Апелляций пока нет</div>';
+}
+
+function adminUsers(){
+  return `
+    <div class="admin-grid">
+      ${state.users.map(u => {
+        const r = getRank(u.rankId);
+        const banned = isPunishmentActive(u.banned);
+        return `
+          <div class="admin-tile">
+            <div class="name">${esc(u.nickname)}</div>
+            <div class="id">ID ${esc(u.id)}</div>
+            <div class="item-meta" style="margin-bottom:8px">${esc(r ? r.name : '—')}</div>
+            ${banned ? `<span class="badge badge-danger">Забанен</span>` : `<span class="badge badge-ok">Активен</span>`}
+            <div style="margin-top:12px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
+              <button class="btn btn-sm" data-view-user="${esc(u.id)}">Инфо</button>
+              ${canBeRestricted(u) && hasPerm('ban') ? `<button class="btn btn-sm btn-danger" data-ban-user="${esc(u.id)}">Бан</button>` : ''}
+              ${canBeRestricted(u) && hasPerm('blockQuestions') ? `<button class="btn btn-sm" data-block-user="${esc(u.id)}">Ограничить</button>` : ''}
+            </div>
+          </div>`;
+      }).join('')}
+    </div>`;
+}
+
+function adminNews(){
+  return `
+    <form id="form-news" style="margin-bottom:24px">
+      <div class="form-row"><label>Заголовок</label><input name="title" required maxlength="120"></div>
+      <div class="form-row"><label>Текст</label><textarea name="content" required maxlength="8000"></textarea></div>
+      <button class="btn btn-primary" type="submit">Опубликовать</button>
+    </form>
+    <div class="divider"></div>
+    ${state.news.length ? state.news.slice().reverse().map(n => `
+      <div class="news-item">
+        <h3>${esc(n.title)}</h3>
+        <div class="news-meta">${esc(n.authorNickname)} · ${fmtDate(n.createdAt)}</div>
+        <div class="news-content">${esc(n.content)}</div>
+        <button class="btn btn-danger btn-sm" data-delete-news="${esc(n.id)}" style="margin-top:12px">Удалить</button>
+      </div>`).join('') : '<div class="empty">Новостей пока нет</div>'}`;
+}
+
+function adminInfo(){
+  const sc = state.siteContent;
+  const faq = sc.faq || [];
+  return `
+    <form id="form-info">
+      <div class="form-row"><label>Название сайта</label><input name="siteName" value="${esc(sc.siteName || '')}" required></div>
+      <div class="form-row"><label>Информация для будущей администрации</label><textarea name="futureAdminInfo" style="min-height:120px">${esc(sc.futureAdminInfo || '')}</textarea></div>
+      <div class="form-row"><label>Политика конфиденциальности</label><textarea name="privacyPolicy" style="min-height:160px">${esc(sc.privacyPolicy || '')}</textarea></div>
+      <h3 style="margin-top:24px">FAQ</h3>
+      <div id="faq-editor">
+        ${faq.map((f,i) => `
+          <div class="item" data-faq-row="${i}">
+            <div class="form-row"><label>Вопрос ${i+1}</label><input name="faq_q_${i}" value="${esc(f.q)}"></div>
+            <div class="form-row"><label>Ответ ${i+1}</label><textarea name="faq_a_${i}">${esc(f.a)}</textarea></div>
+            <button type="button" class="btn btn-sm btn-danger" data-remove-faq="${i}">Удалить</button>
+          </div>`).join('')}
+      </div>
+      <button type="button" class="btn btn-sm" id="add-faq">+ Добавить вопрос</button>
+      <div style="margin-top:24px"><button class="btn btn-primary" type="submit">Сохранить всё</button></div>
+    </form>`;
+}
+
+function adminRanks(){
+  const ranks = state.ranks.slice().sort((a,b) => a.order - b.order);
+  return `
+    <p class="muted" style="margin-bottom:16px">Порядок: сверху — самая низкая должность, снизу — самая высокая (главный администратор).</p>
+    ${ranks.map((r,i) => {
+      const isMain = r.id === 'main_admin';
+      return `
+        <div class="rank-row">
+          <div class="rank-name">${esc(r.name)}</div>
+          <div class="rank-order">#${r.order}</div>
+          <div class="rank-actions">
+            <button class="btn btn-sm" data-rank-up="${esc(r.id)}" ${i===0?'disabled':''}>↑</button>
+            <button class="btn btn-sm" data-rank-down="${esc(r.id)}" ${isMain||i===ranks.length-1?'disabled':''}>↓</button>
+            <button class="btn btn-sm" data-rank-perms="${esc(r.id)}">Права</button>
+            ${!isMain ? `<button class="btn btn-sm btn-danger" data-rank-del="${esc(r.id)}">×</button>` : ''}
+          </div>
+        </div>`;
+    }).join('')}
+    <div class="divider"></div>
+    <h3>Добавить ранг</h3>
+    <form id="form-add-rank" style="display:flex;gap:8px;margin-top:8px">
+      <input name="name" placeholder="Название должности" required>
+      <button class="btn btn-primary" type="submit">Добавить</button>
+    </form>`;
+}
+
+function adminAssign(){
+  return `
+    <p class="muted" style="margin-bottom:16px">Назначение пользователей на должности. Права выдаются автоматически по должности.</p>
+    ${state.users.map(u => {
+      const r = getRank(u.rankId);
+      return `
+        <div class="item">
+          <div class="item-header">
+            <div>
+              <div class="item-author">${esc(u.nickname)} <span class="item-meta">(ID ${esc(u.id)})</span></div>
+              <div class="item-meta">Текущая роль: ${esc(r ? r.name : '—')}</div>
+            </div>
+            <select data-assign-rank="${esc(u.id)}" ${u.id==='0'?'disabled':''} style="max-width:220px">
+              ${state.ranks.slice().sort((a,b)=>a.order-b.order).map(rk => `
+                <option value="${esc(rk.id)}" ${rk.id===u.rankId?'selected':''} ${rk.id==='main_admin'?'disabled':''}>${esc(rk.name)}</option>
+              `).join('')}
+            </select>
+          </div>
+        </div>`;
+    }).join('')}`;
+}
+
+function renderBanScreen(){
+  const u = state.currentUser;
+  const b = u.banned;
+  const r = getRank(u.rankId);
+  const appealsBlocked = isPunishmentActive(u.appealBlocked);
+  const myAppeals = state.appeals.filter(a => a.userId === u.id);
+  const lastAppeal = myAppeals[myAppeals.length-1];
+
+  let appealBlock = '';
+  if (appealsBlocked){
+    appealBlock = `<div class="warn-box">Подача апелляции запрещена до ${fmtDate(u.appealBlocked.until)}. Причина: ${esc(u.appealBlocked.reason)}</div>`;
+  } else if (lastAppeal && lastAppeal.status === 'pending'){
+    appealBlock = `<div class="warn-box">Ваша апелляция на рассмотрении. Ожидайте ответа.</div>`;
+  } else {
+    appealBlock = `
+      <form id="form-appeal">
+        <div class="form-row"><label>Апелляция на разблокировку</label><textarea name="text" required maxlength="4000" placeholder="Объясните ситуацию…"></textarea></div>
+        <button class="btn btn-primary" type="submit">Подать апелляцию</button>
+      </form>`;
+  }
+
+  $('#app').innerHTML = `
+    <div class="container">
+      <div class="ban-screen">
+        <div class="card">
+          <h2>Аккаунт заблокирован</h2>
+          <p class="muted">Вы не можете пользоваться сайтом до окончания наказания.</p>
+          <div class="ban-info" style="margin-top:20px">
+            <div class="row"><span>Кто выдал</span><span>${esc(b.byNickname)}</span></div>
+            <div class="row"><span>Когда выдан</span><span>${fmtDate(b.issuedAt)}</span></div>
+            <div class="row"><span>Когда снимается</span><span>${fmtDate(b.until)}</span></div>
+            <div class="row"><span>Причина</span><span>${esc(b.reason)}</span></div>
+          </div>
+          <h3 style="margin:20px 0 12px">Апелляция</h3>
+          ${appealBlock}
+          <div style="margin-top:24px;display:flex;gap:8px">
+            <button class="btn btn-sm" id="btn-logout">Выйти</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+
+  const logout = $('#btn-logout');
+  if (logout) logout.onclick = () => { localStorage.removeItem('ms_user_id'); state.currentUser = null; state.currentTab='home'; render(); };
+  const formAppeal = $('#form-appeal');
+  if (formAppeal) formAppeal.onsubmit = async (e) => {
+    e.preventDefault();
+    const text = formAppeal.text.value.trim();
+    if (!text) return;
+    state.appeals.push({
+      id: uid('a'), userId: u.id, nickname: u.nickname, text,
+      createdAt: nowISO(), answered: false, answerText: null,
+      answeredBy: null, answeredAt: null, status: 'pending'
+    });
+    await saveAppeals();
+    toast('Апелляция подана', 'ok');
+    render();
+  };
+}
+
+/* ============================================================
+   Привязка событий
+   ============================================================ */
+function bindEvents(){
+  // Навигация
+  $$('[data-nav]').forEach(el => {
+    el.onclick = (e) => {
+      e.preventDefault();
+      const target = el.dataset.nav;
+      if (target === 'admin' && !isAdmin()) return;
+      if (['questions','suggestions','profile'].includes(target) && !state.currentUser) return;
+      state.currentTab = target;
+      render();
+      window.scrollTo(0,0);
+    };
+  });
+
+  // Logout
+  const lo = $('#btn-logout');
+  if (lo) lo.onclick = () => {
+    localStorage.removeItem('ms_user_id');
+    state.currentUser = null;
+    state.currentTab = 'home';
+    render();
+  };
+
+  // FAQ toggle
+  $$('.faq-item').forEach(item => {
+    const q = $('.faq-q', item);
+    if (q) q.onclick = () => item.classList.toggle('open');
+  });
+
+  // Policy modal
+  const openPolicy = $('#open-policy');
+  if (openPolicy) openPolicy.onclick = (e) => {
+    e.preventDefault();
+    showPolicyModal();
+  };
+
+  // Login
+  const formLogin = $('#form-login');
+  if (formLogin) formLogin.onsubmit = async (e) => {
+    e.preventDefault();
+    const nick = formLogin.nickname.value.trim();
+    const pass = formLogin.password.value;
+    const user = state.users.find(u => u.nickname.toLowerCase() === nick.toLowerCase());
+    if (!user) { toast('Неверный ник или пароль', 'error'); return; }
+    const hash = await sha256(pass);
+    if (hash !== user.passwordHash) { toast('Неверный ник или пароль', 'error'); return; }
+    state.currentUser = user;
+    localStorage.setItem('ms_user_id', user.id);
+    state.currentTab = 'home';
+    toast('Добро пожаловать, ' + user.nickname, 'ok');
+    render();
+  };
+
+  // Register
+  const formReg = $('#form-register');
+  if (formReg) formReg.onsubmit = async (e) => {
+    e.preventDefault();
+    if (!formReg.querySelector('#pol-check').checked){
+      toast('Нужно согласиться с политикой', 'error');
+      return;
+    }
+    const nick = formReg.nickname.value.trim();
+    const tg = formReg.tgUsername.value.trim();
+    const p1 = formReg.password.value;
+    const p2 = formReg.password2.value;
+    if (p1 !== p2) { toast('Пароли не совпадают', 'error'); return; }
+    if (state.users.some(u => u.nickname.toLowerCase() === nick.toLowerCase())){
+      toast('Этот ник уже занят', 'error'); return;
+    }
+    const user = {
+      id: randId6(),
+      nickname: nick,
+      tgUsername: tg,
+      passwordHash: await sha256(p1),
+      rankId: 'user',
+      registeredAt: nowISO(),
+      banned: null, supportBlocked: null, appealBlocked: null, suggestionsBlocked: null
+    };
+    state.users.push(user);
+    await saveUsers();
+    await addLog('register', `Новый пользователь ${nick} (ID ${user.id})`);
+    state.currentUser = user;
+    localStorage.setItem('ms_user_id', user.id);
+    state.currentTab = 'home';
+    toast('Аккаунт создан', 'ok');
+    render();
+  };
+
+  // Profile save
+  const formProfile = $('#form-profile');
+  if (formProfile) formProfile.onsubmit = async (e) => {
+    e.preventDefault();
+    const u = state.currentUser;
+    const nick = formProfile.nickname.value.trim();
+    const tg = formProfile.tgUsername.value.trim();
+    if (nick.toLowerCase() !== u.nickname.toLowerCase() &&
+        state.users.some(x => x.id !== u.id && x.nickname.toLowerCase() === nick.toLowerCase())){
+      toast('Ник занят', 'error'); return;
+    }
+    u.nickname = nick;
+    u.tgUsername = tg;
+    const newPass = formProfile.password.value;
+    if (newPass) u.passwordHash = await sha256(newPass);
+    await saveUsers();
+    toast('Сохранено', 'ok');
+    render();
+  };
+
+  // Question form
+  const formQ = $('#form-question');
+  if (formQ) formQ.onsubmit = async (e) => {
+    e.preventDefault();
+    const u = state.currentUser;
+    if (isPunishmentActive(u.supportBlocked)){ toast('Вам запрещено писать вопросы', 'error'); return; }
+    const text = formQ.text.value.trim();
+    if (!text) return;
+    state.questions.push({
+      id: uid('q'), userId: u.id, nickname: u.nickname, text,
+      createdAt: nowISO(), answered: false, answerText: null,
+      answeredBy: null, answeredAt: null
+    });
+    await saveQuestions();
+    toast('Вопрос отправлен', 'ok');
+    render();
+  };
+
+  // Suggestion form
+  const formS = $('#form-suggestion');
+  if (formS) formS.onsubmit = async (e) => {
+    e.preventDefault();
+    const u = state.currentUser;
+    if (isPunishmentActive(u.suggestionsBlocked)){ toast('Вам запрещено писать предложения', 'error'); return; }
+    const text = formS.text.value.trim();
+    if (!text) return;
+    state.suggestions.push({
+      id: uid('s'), userId: u.id, nickname: u.nickname, text,
+      createdAt: nowISO(), answered: false, answerText: null,
+      answeredBy: null, answeredAt: null
+    });
+    await saveSuggestions();
+    toast('Предложение отправлено', 'ok');
+    render();
+  };
+
+  // Appeal form
+  const formA = $('#form-appeal');
+  if (formA) formA.onsubmit = async (e) => {
+    e.preventDefault();
+    const u = state.currentUser;
+    if (!isPunishmentActive(u.banned)){ toast('Вы не забанены', 'error'); return; }
+    if (isPunishmentActive(u.appealBlocked)){ toast('Подача апелляции запрещена', 'error'); return; }
+    const text = formA.text.value.trim();
+    if (!text) return;
+    state.appeals.push({
+      id: uid('a'), userId: u.id, nickname: u.nickname, text,
+      createdAt: nowISO(), answered: false, answerText: null,
+      answeredBy: null, answeredAt: null, status: 'pending'
+    });
+    await saveAppeals();
+    toast('Апелляция подана', 'ok');
+    render();
+  };
+
+  // Answer question / suggestion
+  $$('.form-answer').forEach(form => {
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const type = form.dataset.type;
+      const id = form.dataset.id;
+      const text = form.answer.value.trim();
+      if (!text) return;
+      const arr = type === 'question' ? state.questions : state.suggestions;
+      const item = arr.find(x => x.id === id);
+      if (!item) return;
+      item.answered = true;
+      item.answerText = text;
+      item.answeredBy = state.currentUser.nickname;
+      item.answeredAt = nowISO();
+      if (type === 'question') await saveQuestions(); else await saveSuggestions();
+      toast('Ответ опубликован', 'ok');
+      render();
+    };
+  });
+
+  // Answer appeal
+  $$('.form-answer-appeal').forEach(form => {
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const id = form.dataset.id;
+      const decision = e.submitter?.value || 'reject';
+      const text = form.answer.value.trim();
+      if (!text) return;
+      const a = state.appeals.find(x => x.id === id);
+      if (!a) return;
+      a.answered = true;
+      a.answerText = text;
+      a.answeredBy = state.currentUser.nickname;
+      a.answeredAt = nowISO();
+      a.status = decision === 'approve' ? 'approved' : 'rejected';
+      if (decision === 'approve'){
+        const target = state.users.find(u => u.id === a.userId);
+        if (target) target.banned = null;
+        await saveUsers();
+      }
+      await saveAppeals();
+      await addLog('appeal_decision', `${state.currentUser.nickname} ${decision} appeal ${id}`);
+      toast(decision === 'approve' ? 'Пользователь разбанен' : 'Апелляция отклонена', 'ok');
+      render();
+    };
+  });
+
+  // News form
+  const formNews = $('#form-news');
+  if (formNews) formNews.onsubmit = async (e) => {
+    e.preventDefault();
+    const title = formNews.title.value.trim();
+    const content = formNews.content.value.trim();
+    if (!title || !content) return;
+    state.news.push({
+      id: uid('n'), title, content,
+      authorId: state.currentUser.id,
+      authorNickname: state.currentUser.nickname,
+      createdAt: nowISO()
+    });
+    await saveNews();
+    toast('Новость опубликована', 'ok');
+    render();
+  };
+
+  // Delete news
+  $$('[data-delete-news]').forEach(btn => {
+    btn.onclick = async () => {
+      const id = btn.dataset.deleteNews;
+      state.news = state.news.filter(n => n.id !== id);
+      await saveNews();
+      toast('Удалено', 'ok');
+      render();
+    };
+  });
+
+  // Admin tabs
+  $$('[data-admin-tab]').forEach(tab => {
+    tab.onclick = () => {
+      state.adminTab = tab.dataset.adminTab;
+      render();
+    };
+  });
+
+  // View user info
+  $$('[data-view-user]').forEach(btn => {
+    btn.onclick = () => showUserInfo(btn.dataset.viewUser);
+  });
+
+  // Ban user
+  $$('[data-ban-user]').forEach(btn => {
+    btn.onclick = () => showBanDialog(btn.dataset.banUser);
+  });
+
+  // Block user
+  $$('[data-block-user]').forEach(btn => {
+    btn.onclick = () => showBlockDialog(btn.dataset.blockUser);
+  });
+
+  // FAQ editor: add/remove
+  const addFaq = $('#add-faq');
+  if (addFaq) addFaq.onclick = () => {
+    const editor = $('#faq-editor');
+    const idx = editor.children.length;
+    const div = document.createElement('div');
+    div.className = 'item';
+    div.dataset.faqRow = idx;
+    div.innerHTML = `
+      <div class="form-row"><label>Вопрос ${idx+1}</label><input name="faq_q_${idx}"></div>
+      <div class="form-row"><label>Ответ ${idx+1}</label><textarea name="faq_a_${idx}"></textarea></div>
+      <button type="button" class="btn btn-sm btn-danger" data-remove-faq="${idx}">Удалить</button>`;
+    editor.appendChild(div);
+    bindRemoveFaq();
+  };
+  function bindRemoveFaq(){
+    $$('[data-remove-faq]').forEach(b => {
+      b.onclick = () => b.closest('[data-faq-row]').remove();
+    });
+  }
+  bindRemoveFaq();
+
+  // Info form save
+  const formInfo = $('#form-info');
+  if (formInfo) formInfo.onsubmit = async (e) => {
+    e.preventDefault();
+    const sc = state.siteContent;
+    sc.siteName = formInfo.siteName.value.trim();
+    sc.futureAdminInfo = formInfo.futureAdminInfo.value;
+    sc.privacyPolicy = formInfo.privacyPolicy.value;
+    const newFaq = [];
+    let i = 0;
+    while (formInfo[`faq_q_${i}`]){
+      const q = formInfo[`faq_q_${i}`].value.trim();
+      const a = formInfo[`faq_a_${i}`].value.trim();
+      if (q || a) newFaq.push({ q, a });
+      i++;
+    }
+    sc.faq = newFaq;
+    state.siteContent = sc;
+    await saveSiteContent();
+    await addLog('change_info', 'Изменена информация сайта');
+    toast('Сохранено', 'ok');
+    render();
+  };
+
+  // Ranks: up/down/del/add/perms
+  $$('[data-rank-up]').forEach(b => b.onclick = () => moveRank(b.dataset.rankUp, -1));
+  $$('[data-rank-down]').forEach(b => b.onclick = () => moveRank(b.dataset.rankDown, +1));
+  $$('[data-rank-del]').forEach(b => b.onclick = () => deleteRank(b.dataset.rankDel));
+  $$('[data-rank-perms]').forEach(b => b.onclick = () => showRankPerms(b.dataset.rankPerms));
+  const formAddRank = $('#form-add-rank');
+  if (formAddRank) formAddRank.onsubmit = async (e) => {
+    e.preventDefault();
+    const name = formAddRank.name.value.trim();
+    if (!name) return;
+    const maxOrder = Math.max(...state.ranks.map(r => r.order), 0);
+    state.ranks.push({ id: uid('r'), name, order: maxOrder+0.5, permissions:{} });
+    // нормализуем order
+    normalizeRanks();
+    await saveRanks();
+    toast('Ранг добавлен', 'ok');
+    render();
+  };
+
+  // Assign rank
+  $$('[data-assign-rank]').forEach(sel => {
+    sel.onchange = async () => {
+      const userId = sel.dataset.assignRank;
+      const newRank = sel.value;
+      const u = state.users.find(x => x.id === userId);
+      if (!u || u.id === '0'){ render(); return; }
+      u.rankId = newRank;
+      await saveUsers();
+      await addLog('assign_rank', `${state.currentUser.nickname} назначил ${u.nickname} на ${getRank(newRank)?.name}`);
+      toast('Роль обновлена', 'ok');
+      render();
+    };
+  });
+}
+
+function normalizeRanks(){
+  state.ranks.sort((a,b) => a.order - b.order);
+  state.ranks.forEach((r,i) => r.order = i+1);
+}
+
+async function moveRank(rankId, dir){
+  const ranks = state.ranks.slice().sort((a,b) => a.order - b.order);
+  const idx = ranks.findIndex(r => r.id === rankId);
+  if (idx < 0) return;
+  const target = ranks[idx];
+  if (target.id === 'main_admin') return;
+  const newIdx = idx + dir;
+  if (newIdx < 0 || newIdx >= ranks.length) return;
+  if (ranks[newIdx].id === 'main_admin') return;
+  // swap
+  const tmp = ranks[idx].order;
+  ranks[idx].order = ranks[newIdx].order;
+  ranks[newIdx].order = tmp;
+  normalizeRanks();
+  await saveRanks();
+  render();
+}
+
+async function deleteRank(rankId){
+  if (rankId === 'main_admin') return;
+  state.ranks = state.ranks.filter(r => r.id !== rankId);
+  // переназначить пользователей с этим рангом на 'user'
+  state.users.forEach(u => { if (u.rankId === rankId) u.rankId = 'user'; });
+  normalizeRanks();
+  await saveRanks();
+  await saveUsers();
+  toast('Ранг удалён', 'ok');
+  render();
+}
+
+function showRankPerms(rankId){
+  const r = getRank(rankId);
+  if (!r) return;
+  const perms = r.permissions || {};
+  const html = `
+    <div class="modal-overlay show" id="perm-modal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>Права должности «${esc(r.name)}»</h3>
+          <button class="btn btn-sm" data-close-modal>×</button>
+        </div>
+        <div class="modal-body">
+          <div class="perm-grid">
+            ${PERMISSIONS.map(p => `
+              <div class="perm-item">
+                <input type="checkbox" id="perm_${p.key}" data-perm="${p.key}" ${perms[p.key]?'checked':''}>
+                <label for="perm_${p.key}">${esc(p.label)}</label>
+              </div>`).join('')}
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn" data-close-modal>Отмена</button>
+          <button class="btn btn-primary" id="save-perms" data-rank="${esc(rankId)}">Сохранить</button>
+        </div>
+      </div>
+    </div>`;
+  $('#modal-container').innerHTML = html;
+  $('#modal-container').addEventListener('click', handleModalClick, { once:false });
+  $('#save-perms').onclick = async () => {
+    const newPerms = {};
+    $$('#perm-modal [data-perm]').forEach(cb => { newPerms[cb.dataset.perm] = cb.checked; });
+    r.permissions = newPerms;
+    await saveRanks();
+    closeModal();
+    toast('Права обновлены', 'ok');
+    render();
+  };
+}
+
+function handleModalClick(e){
+  if (e.target.matches('[data-close-modal]') || e.target.id === 'perm-modal'){
+    closeModal();
+  }
+}
+function closeModal(){ $('#modal-container').innerHTML = ''; }
+
+function showUserInfo(userId){
+  const u = state.users.find(x => x.id === userId);
+  if (!u) return;
+  const r = getRank(u.rankId);
+  const html = `
+    <div class="modal-overlay show" id="info-modal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>Информация об аккаунте</h3>
+          <button class="btn btn-sm" data-close-modal>×</button>
+        </div>
+        <div class="modal-body">
+          <div class="info-row"><span>Ник</span><span>${esc(u.nickname)}</span></div>
+          <div class="info-row"><span>ID</span><span>${esc(u.id)}</span></div>
+          <div class="info-row"><span>Telegram</span><span>${esc(u.tgUsername || '—')}</span></div>
+          <div class="info-row"><span>Дата регистрации</span><span>${fmtDate(u.registeredAt)}</span></div>
+          <div class="info-row"><span>Роль</span><span>${esc(r ? r.name : '—')}</span></div>
+          <div class="info-row"><span>Бан</span><span>${isPunishmentActive(u.banned) ? `до ${fmtDate(u.banned.until)} (${esc(u.banned.reason)})` : 'нет'}</span></div>
+          <div class="info-row"><span>Запрет вопросов</span><span>${isPunishmentActive(u.supportBlocked) ? `до ${fmtDate(u.supportBlocked.until)}` : 'нет'}</span></div>
+          <div class="info-row"><span>Запрет предложений</span><span>${isPunishmentActive(u.suggestionsBlocked) ? `до ${fmtDate(u.suggestionsBlocked.until)}` : 'нет'}</span></div>
+          <div class="info-row"><span>Запрет апелляций</span><span>${isPunishmentActive(u.appealBlocked) ? `до ${fmtDate(u.appealBlocked.until)}` : 'нет'}</span></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn" data-close-modal>Закрыть</button>
+        </div>
+      </div>
+    </div>`;
+  $('#modal-container').innerHTML = html;
+  $('#modal-container').addEventListener('click', handleModalClick);
+}
+
+function showBanDialog(userId){
+  const u = state.users.find(x => x.id === userId);
+  if (!u) return;
+  if (!canBeRestricted(u)){ toast('Главного администратора нельзя забанить', 'error'); return; }
+  const html = `
+    <div class="modal-overlay show" id="ban-modal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>Забанить: ${esc(u.nickname)}</h3>
+          <button class="btn btn-sm" data-close-modal>×</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-row"><label>Дата и время окончания</label><input type="datetime-local" id="ban-until" required></div>
+          <div class="form-row"><label>Причина</label><textarea id="ban-reason" required></textarea></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn" data-close-modal>Отмена</button>
+          <button class="btn btn-danger" id="do-ban">Забанить</button>
+        </div>
+      </div>
+    </div>`;
+  $('#modal-container').innerHTML = html;
+  $('#modal-container').addEventListener('click', handleModalClick);
+  $('#do-ban').onclick = async () => {
+    const until = $('#ban-until').value;
+    const reason = $('#ban-reason').value.trim();
+    if (!until || !reason){ toast('Заполните все поля', 'error'); return; }
+    u.banned = {
+      until: new Date(until).toISOString(),
+      reason,
+      byUserId: state.currentUser.id,
+      byNickname: state.currentUser.nickname,
+      issuedAt: nowISO()
+    };
+    await saveUsers();
+    await addLog('ban', `${state.currentUser.nickname} забанил ${u.nickname} до ${until}`);
+    closeModal();
+    toast('Пользователь забанен', 'ok');
+    render();
+  };
+}
+
+function showBlockDialog(userId){
+  const u = state.users.find(x => x.id === userId);
+  if (!u) return;
+  if (!canBeRestricted(u)){ toast('Главного администратора нельзя ограничить', 'error'); return; }
+  const html = `
+    <div class="modal-overlay show" id="block-modal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>Ограничить: ${esc(u.nickname)}</h3>
+          <button class="btn btn-sm" data-close-modal>×</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-row">
+            <label>Тип ограничения</label>
+            <select id="block-type">
+              <option value="supportBlocked">Запрет писать вопросы</option>
+              <option value="suggestionsBlocked">Запрет писать предложения</option>
+              <option value="appealBlocked">Запрет подавать апелляцию</option>
+            </select>
+          </div>
+          <div class="form-row"><label>Дата и время окончания</label><input type="datetime-local" id="block-until" required></div>
+          <div class="form-row"><label>Причина</label><textarea id="block-reason" required></textarea></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn" data-close-modal>Отмена</button>
+          <button class="btn btn-danger" id="do-block">Ограничить</button>
+        </div>
+      </div>
+    </div>`;
+  $('#modal-container').innerHTML = html;
+  $('#modal-container').addEventListener('click', handleModalClick);
+  $('#do-block').onclick = async () => {
+    const type = $('#block-type').value;
+    const until = $('#block-until').value;
+    const reason = $('#block-reason').value.trim();
+    if (!until || !reason){ toast('Заполните все поля', 'error'); return; }
+    if (!hasPerm(type === 'supportBlocked' ? 'blockQuestions' : type === 'suggestionsBlocked' ? 'blockSuggestions' : 'blockAppeals')){
+      toast('Недостаточно прав', 'error'); return;
+    }
+    u[type] = {
+      until: new Date(until).toISOString(),
+      reason,
+      byUserId: state.currentUser.id,
+      byNickname: state.currentUser.nickname,
+      issuedAt: nowISO()
+    };
+    await saveUsers();
+    await addLog('block', `${state.currentUser.nickname} ограничил ${u.nickname} (${type})`);
+    closeModal();
+    toast('Ограничение выдано', 'ok');
+    render();
+  };
+}
+
+function showPolicyModal(){
+  const html = `
+    <div class="modal-overlay show" id="policy-modal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>Политика конфиденциальности</h3>
+          <button class="btn btn-sm" data-close-modal>×</button>
+        </div>
+        <div class="modal-body">
+          ${esc(state.siteContent.privacyPolicy || POLICY_TEXT).split('\n').map(l => l.trim() ? `<p style="margin-bottom:10px">${esc(l)}</p>` : '').join('')}
+        </div>
+        <div class="modal-footer">
+          <button class="btn" data-close-modal>Закрыть</button>
+        </div>
+      </div>
+    </div>`;
+  $('#modal-container').innerHTML = html;
+  $('#modal-container').addEventListener('click', handleModalClick);
+}
+
+/* ============================================================
+   Старт
+   ============================================================ */
+loadAll();
+</script>
+</body>
+</html>
