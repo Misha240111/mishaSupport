@@ -117,9 +117,6 @@
   .divider{height:1px;background:var(--border);margin:24px 0}
   .hidden{display:none !important}
   .warn-box{background:rgba(255,185,59,.1);border:1px solid var(--warn);border-radius:8px;padding:12px 16px;font-size:13px;color:var(--warn);margin-bottom:16px}
-  .splash{position:fixed;inset:0;background:#0a0a0a;display:flex;align-items:center;justify-content:center;z-index:3000;transition:opacity .6s ease}
-  .splash-title{font-size:42px;font-weight:800;letter-spacing:-1px;color:#fff;text-align:center;padding:20px;animation:fadeUp .8s ease}
-  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 </style>
 </head>
 <body>
@@ -246,7 +243,7 @@ async function binWrite(name, data){
 const state = {
   users:[], questions:[], suggestions:[], appeals:[],
   news:[], ranks:[], siteContent:{}, logs:[],
-  currentUser:null, currentTab:'home', adminTab:null, ready:false
+  currentUser:null, currentTab:'login', adminTab:null, ready:false
 };
 
 const DEFAULT_RANKS = [
@@ -289,7 +286,6 @@ async function loadAll(){
     state.siteContent = (siteContent && Object.keys(siteContent).length) ? siteContent : JSON.parse(JSON.stringify(DEFAULT_SITE));
     state.logs        = Array.isArray(logs.logs) ? logs.logs : [];
 
-    // Bootstrap ranks/siteContent
     if (!Array.isArray(ranks.ranks) || !ranks.ranks.length) {
       try { await binWrite('ranks', { ranks: state.ranks }); } catch(e){ console.warn('ranks write:', e); }
     }
@@ -297,7 +293,6 @@ async function loadAll(){
       try { await binWrite('siteContent', state.siteContent); } catch(e){ console.warn('siteContent write:', e); }
     }
 
-    // Bootstrap админов
     let usersChanged = false;
     if (!state.users.find(u => u.id === '0')) {
       state.users.push({
@@ -318,7 +313,6 @@ async function loadAll(){
       usersChanged = true;
     }
 
-    // миграция
     for (const u of state.users){
       if (u.password && !u.passwordHash){
         u.passwordHash = await sha256(u.password);
@@ -342,27 +336,12 @@ async function loadAll(){
     }
 
     state.ready = true;
-    showSplashAndRender();
+    state.currentTab = state.currentUser ? 'home' : 'login';
+    render();
   } catch(e){
     console.error('LOAD ERROR:', e);
     $('#app').innerHTML = `<div class="container"><div class="card"><h2>Ошибка загрузки</h2><p class="muted">${esc(e.message)}</p><p class="muted" style="margin-top:8px">Открой консоль (F12) и пришли текст ошибки.</p></div></div>`;
   }
-}
-
-function showSplashAndRender(){
-  const siteName = state.siteContent.siteName || 'Misha Support';
-  const splash = document.createElement('div');
-  splash.className = 'splash';
-  splash.innerHTML = `<div class="splash-title">${esc(siteName)}</div>`;
-  document.body.appendChild(splash);
-
-  setTimeout(() => {
-    splash.style.opacity = '0';
-    setTimeout(() => splash.remove(), 600);
-    if (!state.currentUser) state.currentTab = 'login';
-    else state.currentTab = 'home';
-    render();
-  }, 1000);
 }
 
 /* ============================================================
