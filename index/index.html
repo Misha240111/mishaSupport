@@ -141,7 +141,10 @@ const BINS = {
 };
 const _K = ['$2a$10$/lKNp2cCj9','lOUJxhWQ0uI./vRH','pINQt.MWizWPJOn','Rinj62u0JIgO'];
 const MASTER_KEY = _K.join('');
-const API = 'https://api.jsonbin.io/v3/b';
+
+// ИСПОЛЬЗУЕМ CORS-ПРОКСИ ДЛЯ РАБОТЫ НА GITHUB PAGES
+const PROXY = 'https://corsproxy.io/?';
+const API = PROXY + encodeURIComponent('https://api.jsonbin.io/v3/b');
 
 const PERMISSIONS = [
   { key:'answerQuestions',   label:'Ответ на вопросы' },
@@ -204,11 +207,12 @@ function toast(msg, type=''){
 }
 
 /* ============================================================
-   JSONBin
+   JSONBin через прокси
    ============================================================ */
 async function binRead(name){
   try {
-    const res = await fetch(`${API}/${BINS[name]}/latest`, {
+    const url = `${API}/${BINS[name]}/latest`;
+    const res = await fetch(url, {
       headers: { 'X-Master-Key': MASTER_KEY, 'X-Bin-Meta': 'false' }
     });
     if (res.status === 404 || res.status === 400) return {};
@@ -225,7 +229,8 @@ async function binRead(name){
   }
 }
 async function binWrite(name, data){
-  const res = await fetch(`${API}/${BINS[name]}`, {
+  const url = `${API}/${BINS[name]}`;
+  const res = await fetch(url, {
     method: 'PUT',
     headers: { 'Content-Type':'application/json', 'X-Master-Key': MASTER_KEY },
     body: JSON.stringify(data)
